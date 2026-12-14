@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142344">
-
-<title>Catalogue Instru-Karaoke-Mg</title>
+<meta name="theme-color" content="#101a35">
+<title>Boutique & Catalogue Instru-Karaoke-Mg</title>
 
 <style>
-
 :root {
   --navy: #101a35;
   --navy-2: #182b52;
@@ -21,577 +19,515 @@
   --line: #e5eaf2;
   --surface: #ffffff;
   --page: #f4f6fb;
-  --shadow: 0 14px 40px rgba(19, 35, 72, .09);
+  --shadow: 0 8px 24px rgba(19, 35, 72, .07);
 }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   background: var(--page);
   color: var(--ink);
-  padding-bottom: 88px;
+  padding-bottom: 90px;
 }
-header {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  color: white;
-  text-align: center;
-  padding: 58px 20px 54px;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(82,124,255,.35), transparent 30%),
-    radial-gradient(circle at 88% 80%, rgba(244,198,106,.18), transparent 28%),
-    linear-gradient(135deg, #0b1530 0%, #172b56 58%, #24457d 100%);
-}
-header::before, header::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border: 1px solid rgba(255,255,255,.10);
-  border-radius: 50%;
-}
-header::before { width: 310px; height: 310px; top: -190px; right: -65px; }
-header::after { width: 230px; height: 230px; bottom: -170px; left: -55px; }
 
-/* Fizarana Logo nohatsaraina */
-.logo-container {
-  margin-bottom: 16px;
+/* HEADER COMPACT + BARRE DE RECHERCHE ERY AMBONY */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #0b1530 0%, #172b56 100%);
+  color: white;
+  padding: 12px 16px;
+  box-shadow: 0 4px 18px rgba(11, 21, 48, 0.25);
 }
-.logo-container img {
-  width: 140px;
-  height: 140px;
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  background: #ffffff; /* Fotsy madio ao ambadika mba hisongadina tsara ny antsipiriany */
-  padding: 3px;
-  border: 3px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+  background: white;
+  padding: 2px;
+  border: 2px solid var(--gold);
 }
 
-header h1 {
-  font-size: clamp(27px, 5vw, 42px);
-  line-height: 1.15;
-  letter-spacing: 1.5px;
+.brand-title h1 {
+  font-size: 17px;
   font-weight: 900;
-  margin-bottom: 12px;
-  text-shadow: 0 3px 18px rgba(0,0,0,.2);
+  letter-spacing: 0.5px;
 }
-header p {
-  max-width: 650px;
-  margin: 0 auto;
-  color: #d9e3fa;
-  font-size: 15px;
-  line-height: 1.6;
+
+.brand-title span {
+  font-size: 11px;
+  color: #cbd5e1;
+  display: block;
 }
-main {
-  width: min(940px, calc(100% - 30px));
-  margin: -22px auto 28px;
+
+/* BARRE DE RECHERCHE KELY ERY AMBONY */
+.top-search {
   position: relative;
-  z-index: 2;
-  padding: clamp(19px, 4vw, 34px);
-  background: var(--surface);
-  border: 1px solid rgba(225,231,242,.9);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
+  flex: 1;
+  max-width: 420px;
+  min-width: 220px;
 }
-.section-title {
-  font-size: clamp(21px, 3vw, 26px);
-  font-weight: 850;
-  letter-spacing: -.5px;
-  color: var(--navy);
-}
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 9px;
-  line-height: 1.65;
-}
-.messenger-tip {
-  background: #fff8e6;
-  border: 1px solid #ffeeba;
-  color: #856404;
-  padding: 12px 15px;
-  border-radius: 12px;
-  font-size: 13px;
-  margin: 15px 0;
-  line-height: 1.5;
-  text-align: left;
-}
-.search-box { position: relative; margin: 24px 0 17px; }
-.search-box input {
+
+.top-search input {
   width: 100%;
-  padding: 17px 18px 17px 49px;
-  border: 1.5px solid #dfe5f0;
-  border-radius: 14px;
-  font-size: 15px;
-  outline: none;
-  background: #f9faff;
-  color: var(--ink);
-  transition: .2s ease;
-}
-.search-box input:focus {
-  border-color: var(--blue);
-  background: white;
-  box-shadow: 0 0 0 4px rgba(49,94,232,.10);
-}
-.search-icon { position: absolute; left: 17px; top: 15px; font-size: 19px; }
-.filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 20px; }
-.filter-btn {
-  border: 1px solid #e0e6f0;
-  background: #fff;
-  color: #4c5870;
-  padding: 10px 15px;
+  padding: 10px 14px 10px 38px;
   border-radius: 999px;
-  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.top-search input::placeholder { color: #cbd5e1; }
+.top-search input:focus {
+  background: white;
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.top-search .search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* CONTAINER PRINCIPAL */
+main {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 15px;
+}
+
+/* FILTRES & OUTILS */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filter-btn {
+  border: 1px solid #dce3ef;
+  background: white;
+  color: #4c5870;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: .2s ease;
+  white-space: nowrap;
+  transition: 0.2s;
 }
-.filter-btn:hover { border-color: #9eb4ff; color: var(--blue); transform: translateY(-1px); }
+
+.filter-btn:hover { border-color: var(--blue); color: var(--blue); }
 .filter-btn.active {
   background: var(--navy-2);
   color: white;
   border-color: var(--navy-2);
-  box-shadow: 0 5px 13px rgba(24,43,82,.18);
 }
-.tools {
+
+.stats-bar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 17px;
+  gap: 8px;
 }
-.counter, .selected-counter {
-  padding: 11px 14px;
-  border-radius: 11px;
-  font-size: 13px;
-  font-weight: 750;
+
+.counter {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-light);
+  padding: 7px 12px;
+  border-radius: 8px;
 }
-.counter { color: #294db8; background: var(--blue-light); }
-.selected-counter { color: #08734d; background: #e9f8f1; }
+
 .sort-btn {
-  padding: 10px 14px;
+  padding: 7px 12px;
   border: 1px solid var(--line);
   background: white;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #34415a;
-  transition: .2s;
+  cursor: pointer;
 }
-.sort-btn:hover { border-color: #aabcf8; color: var(--blue); }
-#liste { display: flex; flex-direction: column; gap: 9px; }
-.chanson {
+
+/* GRID DES PRODUCT CARDS */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(19, 35, 72, 0.13);
+  border-color: #cbd7ff;
+}
+
+.product-card.selected {
+  border: 2px solid var(--green);
+  background: #f7fdf9;
+}
+
+/* SARY NA VISUEL AN'ILAY VOKATRA */
+.card-media {
+  height: 135px;
+  background: linear-gradient(135deg, #172b56 0%, #315ee8 100%);
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 13px 14px;
-  border: 1px solid #edf0f5;
-  border-radius: 13px;
-  background: white;
-  transition: .18s ease;
+  justify-content: center;
+  position: relative;
+  color: white;
+  font-size: 42px;
 }
-.chanson:hover {
-  background: #fbfcff;
-  border-color: #cbd7ff;
-  transform: translateY(-1px);
-  box-shadow: 0 5px 15px rgba(27,48,95,.05);
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.music-icon {
-  width: 39px; height: 39px; min-width: 39px;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #edf2ff, #e4eaff);
-  color: var(--blue);
-  border-radius: 12px;
-  font-size: 19px;
-}
-.song-info { flex: 1; min-width: 0; }
-.song-name { font-size: 14px; line-height: 1.5; font-weight: 650; overflow-wrap: anywhere; }
-.song-category {
-  display: inline-block;
-  margin-top: 5px;
-  font-size: 11px;
-  color: #586781;
-  background: #f0f3f8;
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(16, 26, 53, 0.8);
+  backdrop-filter: blur(4px);
+  color: white;
+  font-size: 10.5px;
+  font-weight: 700;
   padding: 4px 9px;
   border-radius: 999px;
 }
-.song-checkbox {
-  width: 22px; height: 22px; min-width: 22px;
-  cursor: pointer; accent-color: var(--green);
-}
-.selection-panel {
-  display: none;
-  margin-bottom: 20px;
-  padding: 18px;
-  border: 1px solid #b8e8d2;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #f1fbf6, #f8fffb);
-}
-.selection-panel h3 { color: #08734d; font-size: 17px; margin-bottom: 6px; }
-.selection-description { color: var(--muted); font-size: 12px; margin-bottom: 13px; line-height: 1.55; }
-.selection-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
-.selection-item {
-  padding: 10px 12px;
+
+.extrait-mini-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
   background: white;
-  border: 1px solid #d9f0e4;
+  color: var(--navy);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.extrait-mini-btn:hover { background: var(--gold); }
+
+/* VOTOATIN'NY CARD */
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f0f3f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-price {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.select-btn {
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: none;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.select-btn:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.product-card.selected .select-btn {
+  background: var(--green);
+  color: white;
+}
+
+/* PANIER FLOTTANT ERY AMBANY */
+.floating-cart {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, calc(100% - 24px));
+  background: var(--navy);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(10, 20, 45, 0.35);
+  border: 1.5px solid var(--gold);
+  z-index: 1500;
+}
+
+.cart-info {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cart-info span {
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cart-action-btn {
+  background: var(--gold);
+  color: #2b1e06;
+  border: none;
+  padding: 9px 16px;
   border-radius: 10px;
   font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  font-weight: 900;
+  cursor: pointer;
 }
-.selection-item span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
-.selection-contact-box {
-  background: white; border: 1px solid #ccebdc;
-  border-radius: 11px; padding: 13px; font-size: 13px; color: #176747;
-}
-.selection-contact-box h4 { font-size: 14px; color: #08734d; margin-bottom: 7px; }
-.selection-contact-box p { margin-bottom: 5px; overflow-wrap: anywhere; }
-.empty { text-align: center; color: #8995aa; padding: 38px 10px; font-size: 14px; }
-.flash-pub-bar {
-  position: fixed; bottom: 0; left: 0; width: 100%;
-  background: linear-gradient(110deg, #101a35, #1d376b);
-  color: white; padding: 12px clamp(12px, 3vw, 24px);
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; box-shadow: 0 -7px 24px rgba(10,20,45,.2);
-  z-index: 999; border-top: 2px solid var(--gold);
-}
-.flash-content { display: flex; align-items: center; gap: 10px; overflow: hidden; min-width: 0; }
-.flash-badge {
-  background: var(--gold); color: #39280a; font-size: 10px;
-  font-weight: 900; padding: 5px 8px; border-radius: 5px;
-  text-transform: uppercase; flex-shrink: 0;
-}
-.flash-text-container {
-  font-size: 13px; color: #f8fafc; white-space: nowrap;
-  overflow: hidden; position: relative; width: min(400px, 48vw);
-}
-.flash-text-slider { display: inline-block; animation: slideText 18s linear infinite; }
-@keyframes slideText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-.flash-btn {
-  background: var(--gold); color: #30230c; border: none;
-  padding: 10px 15px; border-radius: 9px; font-size: 12px;
-  font-weight: 900; cursor: pointer; white-space: nowrap; transition: .2s;
-}
-.flash-btn:hover { background: #ffda8b; transform: translateY(-1px); }
+
+/* MODAL COMMANDE / SÉLECTION */
 .modal-overlay {
-  display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+  display: none; position: fixed; inset: 0;
   background: rgba(5,12,28,.72); backdrop-filter: blur(5px);
   z-index: 2000; justify-content: center; align-items: center; padding: 15px;
 }
 .modal-content {
-  background: white; width: 100%; max-width: 520px;
-  border-radius: 18px; padding: 23px; position: relative;
-  box-shadow: 0 20px 60px rgba(0,0,0,.3);
-  animation: scaleUp .25s ease; max-height: 90vh; overflow-y: auto;
+  background: white; width: 100%; max-width: 500px;
+  border-radius: 18px; padding: 22px; position: relative;
+  max-height: 88vh; overflow-y: auto;
 }
-@keyframes scaleUp { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
 .modal-close {
   position: absolute; top: 12px; right: 14px; background: #f0f3f8;
   border: none; width: 32px; height: 32px; border-radius: 50%;
-  font-size: 18px; font-weight: bold; cursor: pointer; color: #536078;
-  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: bold; cursor: pointer;
 }
-.modal-close:hover { background: #e2e8f0; color: var(--navy); }
-.modal-title { font-size: 19px; font-weight: 850; color: var(--navy); margin: 3px 30px 16px; text-align: center; }
-.usb-gallery { display: flex; gap: 12px; margin-bottom: 17px; justify-content: center; }
-.usb-card {
-  width: 48%; background: #f8faff; border: 1px solid #e5eaf2;
-  border-radius: 12px; padding: 9px; text-align: center;
+.selection-item {
+  padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 9px; font-size: 13px; margin-bottom: 7px;
+  display: flex; justify-content: space-between; align-items: center;
 }
-.usb-card img {
-  width: 100%; height: 150px; object-fit: cover; border-radius: 8px;
-  border: 1px solid #dce3ef; background: #e2e8f0; cursor: pointer; transition: .2s;
-}
-.usb-card img:hover { opacity: .88; transform: scale(1.01); }
-.usb-card span { display: block; font-size: 12px; font-weight: 850; color: #284fbf; margin-top: 8px; }
-.lightbox-overlay {
-  display: none; position: fixed; inset: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,.9); z-index: 3000;
-  justify-content: center; align-items: center; padding: 20px;
-}
-.lightbox-content { position: relative; max-width: 90%; max-height: 90%; text-align: center; }
-.lightbox-content img { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,.5); }
-.lightbox-close {
-  position: absolute; top: -42px; right: 0; background: white; color: var(--navy);
-  border: none; width: 36px; height: 36px; border-radius: 50%;
-  font-size: 20px; font-weight: bold; cursor: pointer;
-}
-.usb-details { font-size: 13px; color: #43506a; line-height: 1.7; margin-bottom: 16px; }
-.usb-details ul { padding-left: 19px; margin-top: 7px; }
-.contact-info-box {
+.contact-box {
   background: #f0faf5; border: 1px solid #c8ead8; border-radius: 12px;
-  padding: 13px; text-align: left; font-size: 13px; color: #176747;
-}
-.contact-info-box p { margin-bottom: 5px; overflow-wrap: anywhere; }
-#topBtn {
-  position: fixed; bottom: 78px; right: 18px; width: 42px; height: 42px;
-  border: none; border-radius: 50%; background: var(--blue); color: white;
-  font-size: 19px; cursor: pointer; box-shadow: 0 5px 15px rgba(20,40,90,.22);
-  display: none; z-index: 1000;
-}
-#topBtn:hover { background: var(--navy-2); }
-footer { text-align: center; padding: 22px 15px; color: #8994a8; font-size: 12px; }
-
-/* STYLING HO AN'NY BOKOTRA SY MODAL EXTRAIT */
-.extrait-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 6px 14px;
-  background: #edf2ff;
-  color: var(--blue);
-  border: 1px solid #cbd7ff;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: .2s;
-}
-.extrait-btn:hover {
-  background: var(--blue);
-  color: white;
-}
-.extrait-modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(5,12,28,.65);
-  backdrop-filter: blur(4px);
-  z-index: 4000;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-}
-.extrait-modal-content {
-  background: white;
-  width: 95%;
-  max-width: 500px;
-  border-radius: 16px;
-  padding: 16px 16px 20px 16px;
-  position: relative;
-  box-shadow: 0 20px 50px rgba(0,0,0,.3);
-  text-align: center;
-}
-.extrait-modal-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--navy);
-  margin-bottom: 10px;
-  padding-right: 25px;
-  overflow-wrap: anywhere;
-}
-.extrait-close-btn {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  background: #f0f3f8;
-  border: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  color: #536078;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.extrait-close-btn:hover {
-  background: #e2e8f0;
-  color: var(--navy);
+  padding: 13px; font-size: 13px; color: #176747; margin-top: 14px; line-height: 1.6;
 }
 
-#extraitPlayerContainer iframe {
-  width: 100%;
-  height: 380px;
-  border: none;
-  border-radius: 8px;
-  background: #000;
-  display: block;
-}
-
-@media (max-width: 600px) {
-  header { padding: 43px 16px 42px; }
-  header h1 { font-size: 25px; }
-  header p { font-size: 13px; }
-  main { width: calc(100% - 20px); margin: -16px auto 20px; padding: 18px 14px; border-radius: 17px; }
-  .tools { align-items: stretch; }
-  .counter, .selected-counter, .sort-btn { text-align: center; width: 100%; }
-  .chanson { padding: 11px 10px; gap: 10px; }
-  .music-icon { width: 35px; height: 35px; min-width: 35px; }
-  .song-name { font-size: 13px; }
-  .flash-pub-bar { padding: 10px; gap: 8px; }
-  .flash-text-container { width: 43vw; font-size: 11px; }
-  .flash-btn { padding: 9px 10px; font-size: 11px; }
-  .flash-badge { font-size: 9px; padding: 4px 6px; }
-  .modal-content { padding: 19px 14px; }
-  .usb-card img { height: 125px; }
-  
-  .extrait-modal-content {
-    max-width: 98%;
-    padding: 12px 10px 16px 10px;
+/* RESPONSIVE MOBILE (2 cards par ligne sur téléphone) */
+@media (max-width: 540px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
-  #extraitPlayerContainer iframe {
-    height: 340px;
-  }
+  .card-media { height: 105px; font-size: 32px; }
+  .card-body { padding: 10px; }
+  .card-title { font-size: 13px; }
+  .card-footer { flex-direction: column; align-items: stretch; }
+  .select-btn { width: 100%; text-align: center; }
+  .top-search { max-width: 100%; order: 3; flex-basis: 100%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
-
 </style>
 </head>
 
 <body>
 
+<!-- HEADER COMPACT + BARRE DE RECHERCHE -->
 <header>
-  <!-- Logo R.PROD Studio Production -->
-  <div class="logo-container">
-    <img src="logo.jpg" alt="Logo R.PROD Studio Production">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="logo.jpg" alt="Logo">
+      <div class="brand-title">
+        <h1>INSTRU KARAOKE MG</h1>
+        <span>Catalogue & Boutique</span>
+      </div>
+    </div>
+
+    <div class="top-search">
+      <span class="search-icon">🔎</span>
+      <input id="search" type="search" placeholder="Hitady hira, mpanakanto, Clé USB..." autocomplete="off">
+    </div>
   </div>
-  <h1>🎵 INSTRU KARAOKE MG</h1>
-  <p>Catalogue des chansons évangéliques et variétés</p>
 </header>
 
+<!-- CONTENU PRINCIPAL : TONGA DIA NY PRODUITS -->
 <main>
 
-  <div class="section-title">📚 Notre catalogue</div>
-
-  <p class="subtitle">
-    Retrouvez facilement vos chansons préférées.
-    Recherchez par titre ou nom d'artiste.
-    Cochez les chansons de votre choix pour créer votre sélection.
-  </p>
-
-  <div class="messenger-tip">
-    <b>💡 Torohevitra ho an'ny mpampiasa Messenger / Facebook:</b> 
-    Raha sendra misy olana ny fijerena ny hira, tsindrio ireo teboka telo <b>(...)</b> any ambony havanana dia safidio ny <b>"Ouvrir dans le navigateur" (Sokafy ao amin'ny Google Chrome)</b>.
-  </div>
-
-  <div class="search-box">
-    <span class="search-icon">🔎</span>
-    <input
-      id="search"
-      type="search"
-      placeholder="Rechercher une chanson..."
-      autocomplete="off"
-    >
-  </div>
-
-  <div class="filters" id="filters"></div>
-
-  <div class="tools">
-    <div class="counter" id="counter"></div>
-    <div class="selected-counter" id="selectedCounter">
-      ✓ 0 hira voafidy
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">Rehetra</button>
+      <button class="filter-btn" data-cat="Evangélique">Evangélique</button>
+      <button class="filter-btn" data-cat="Variété">Variété</button>
+      <button class="filter-btn" data-cat="Matériel / USB">💾 Clé USB</button>
     </div>
-    <button class="sort-btn" id="sortBtn">
-      ↕ Tri : A – Z
-    </button>
-  </div>
 
-  <div class="selection-panel" id="selectionPanel">
-    <h3>📋 Ma sélection</h3>
-    <p class="selection-description">
-      Voici les chansons que vous avez choisies.
-      Vous pouvez faire une capture d'écran de cette liste et l'envoyer via :
-    </p>
-    <div class="selection-list" id="selectionList"></div>
-
-    <div class="selection-contact-box">
-      <h4>📤 Afaka alefa amin'ireto ny Capture na ny Commande-nao :</h4>
-      <p>📞 <b>Contact:</b> 033 43 480 97</p>
-      <p>💬 <b>WhatsApp:</b> 034 87 337 52</p>
-      <p>📘 <b>Page Facebook MP:</b> Instru-Karaoke-Mg</p>
-      <p>✉️ <b>Email:</b> instrukaraokemg@gmail.com</p>
+    <div class="stats-bar">
+      <div class="counter" id="counter">Vokatra rehetra</div>
+      <button class="sort-btn" id="sortBtn">↕ A – Z</button>
     </div>
   </div>
 
-  <div id="liste"></div>
+  <!-- GRID DE PRODUCT CARDS -->
+  <div class="products-grid" id="liste">
+    <!-- Ohatra amin'ny Product Card (ampifanarahina amin'ny app.js-nao) -->
+    
+    <div class="product-card">
+      <div class="card-media">
+        <img src="usb16.jpg" alt="Clé USB 16GB">
+        <span class="card-badge">Matériel</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Clé USB Kingston Exodia 16GB (USB 3.0)</div>
+        <div class="card-subtitle">Azo fenoina hira karaoke</div>
+        <div class="card-footer">
+          <div class="card-price">25 000 Ar</div>
+          <button class="select-btn" onclick="toggleSelect(this)">+ Hifidy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-media">
+        🎵
+        <span class="card-badge">Evangélique</span>
+        <button class="extrait-mini-btn">▶ Extrait</button>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Ohatra Lohatenin-kira - Mpanakanto</div>
+        <div class="card-subtitle">Instrumental Karaoke HD</div>
+        <div class="card-footer">
+          <div class="card-price">2 000 Ar</div>
+          <button class="select-btn" onclick="toggleSelect(this)">+ Hifidy</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
 
 </main>
 
-<footer>
-  © Instru-Karaoke-Mg | Catalogue musical
-</footer>
-
-<div class="flash-pub-bar">
-  <div class="flash-content">
-    <span class="flash-badge">Vaovao</span>
-    <div class="flash-text-container">
-      <div class="flash-text-slider">
-        💾 Misy Clé USB Kingston Exodia (16GB & 32GB USB 3.0) vaovao koa ato! Kitiho eto raha te hahalala ny sary sy antsipiriany.
-      </div>
-    </div>
+<!-- PANIER FLOTTANT -->
+<div class="floating-cart" id="floatingCart">
+  <div class="cart-info">
+    🛒 Voafidy : <span id="selectedCount">0</span> zavatra
   </div>
-  <button id="openModalBtn" class="flash-btn">
-    Jereo ny USB ↗
+  <button class="cart-action-btn" id="openSelectionBtn">
+    Hijery ny kaomandy ↗
   </button>
 </div>
 
-<div class="modal-overlay" id="usbModal">
+<!-- MODAL RÉCAPITULATIF COMMANDE -->
+<div class="modal-overlay" id="selectionModal">
   <div class="modal-content">
-    <button class="modal-close" id="closeModalBtn">&times;</button>
-    <div class="modal-title">💾 Clé USB Kingston DataTraveler Exodia</div>
-    
-    <div class="usb-gallery">
-      <div class="usb-card">
-        <img src="usb16.jpg" alt="Clé USB 16GB" class="zoomable-img">
-        <span>16 GB (USB 3.0)</span>
-      </div>
-      <div class="usb-card">
-        <img src="usb32.jpg" alt="Clé USB 32GB" class="zoomable-img">
-        <span>32 GB (USB 3.0)</span>
-      </div>
-    </div>
+    <button class="modal-close" id="closeSelectionModal">&times;</button>
+    <h3 style="margin-bottom:10px; color:var(--navy);">📋 Ny lisitra voafidinao</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+      Ataovy Capture d'écran ity lisitra ity dia alefaso aminay :
+    </p>
+    <div id="selectionList"></div>
 
-    <div class="usb-details">
-      <p><b>Toetra mampiavaka azy:</b></p>
-      <ul>
-        <li><b>Marika:</b> Kingston Exodia (misy saron-tsofina volafotsy mihodinkodina)</li>
-        <li><b>Fahafahana:</b> Misy 16GB sy 32GB</li>
-        <li><b>Haingana:</b> Fenitra USB 3.0, mety tsara amin'ny fandikana hira sy vidéo karaoke</li>
-        <li><b>Tombony:</b> Azo vidina mitokana na fenoina hira voafidinao avy ao amin'ny katalaogy</li>
-      </ul>
-    </div>
-
-    <div class="contact-info-box">
-      <p><b>📞 Contact:</b> 033 43 480 97</p>
-      <p><b>💬 WhatsApp:</b> 034 87 337 52</p>
-      <p><b>📘 Page Facebook MP:</b> Instru-Karaoke-Mg</p>
-      <p><b>✉️ Email:</b> instrukaraokemg@gmail.com</p>
+    <div class="contact-box">
+      <p>📞 <b>Contact:</b> 033 43 480 97</p>
+      <p>💬 <b>WhatsApp:</b> 034 87 337 52</p>
+      <p>📘 <b>Facebook MP:</b> Instru-Karaoke-Mg</p>
+      <p>✉️ <b>Email:</b> instrukaraokemg@gmail.com</p>
     </div>
   </div>
 </div>
 
-<div class="lightbox-overlay" id="lightboxModal">
-  <div class="lightbox-content">
-    <button class="lightbox-close" id="closeLightboxBtn">&times;</button>
-    <img id="lightboxImg" src="" alt="Sary Lehibe">
-  </div>
-</div>
-
-<div class="extrait-modal-overlay" id="extraitModal">
-  <div class="extrait-modal-content">
-    <button class="extrait-close-btn" id="closeExtraitModal">&times;</button>
-    <div class="extrait-modal-title" id="extraitModalSongTitle">Hira feno</div>
+<!-- MODAL EXTRAIT AUDIO/VIDEO -->
+<div class="modal-overlay" id="extraitModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeExtraitModal">&times;</button>
+    <div id="extraitModalSongTitle" style="font-weight:800; margin-bottom:10px;">Extrait</div>
     <div id="extraitPlayerContainer"></div>
   </div>
 </div>
 
-<button id="topBtn" title="Retour en haut">
-  ↑
-</button>
-
 <script src="chansons.js"></script>
 <script src="app.js"></script>
-
 </body>
 </html>
