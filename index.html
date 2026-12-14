@@ -18,6 +18,8 @@
   --wa-dark: #169c48;
   --msg: #0084ff;
   --msg-dark: #0066cc;
+  --mail: #ea4335;
+  --mail-dark: #c5221f;
   --ink: #172033;
   --muted: #68748a;
   --line: #e5eaf2;
@@ -47,7 +49,7 @@ header {
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -120,7 +122,7 @@ header {
 }
 
 main {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 18px auto;
   padding: 0 15px;
 }
@@ -173,7 +175,7 @@ main {
 /* GRID DE PRODUCT CARDS */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
   gap: 16px;
 }
 
@@ -268,27 +270,28 @@ main {
   margin-bottom: 12px;
 }
 
-/* BOKOTRA WHATSAPP & MESSENGER EO AMIN'NY CARD TSIRAIRAY */
+/* BOKOTRA 3 : WHATSAPP / MESSENGER / MAIL */
 .card-actions {
   margin-top: auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .btn-chat {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 9px 8px;
-  border-radius: 10px;
-  font-size: 12px;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 11px;
   font-weight: 800;
   text-decoration: none;
   color: white;
   transition: 0.2s;
   text-align: center;
+  white-space: nowrap;
 }
 
 .btn-whatsapp {
@@ -304,6 +307,13 @@ main {
 }
 .btn-messenger:hover {
   background: var(--msg-dark);
+}
+
+.btn-mail {
+  background: var(--mail);
+}
+.btn-mail:hover {
+  background: var(--mail-dark);
 }
 
 /* MODAL EXTRAIT */
@@ -332,7 +342,7 @@ main {
   .card-title { font-size: 13px; }
   .card-actions {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 5px;
   }
   .btn-chat { padding: 7px 6px; font-size: 11px; }
   .top-search { max-width: 100%; order: 3; flex-basis: 100%; }
@@ -348,7 +358,7 @@ main {
       <img src="logo.jpg" alt="Logo">
       <div class="brand-title">
         <h1>INSTRU KARAOKE MG</h1>
-        <span>WhatsApp: 034 87 337 52</span>
+        <span>WhatsApp: 034 87 337 52 • Mail: instrukaraokemg@gmail.com</span>
       </div>
     </div>
 
@@ -384,7 +394,6 @@ main {
 </div>
 
 <script>
-// OHATRA VOKATRA (azonao soloina na atambatra amin'ny chansons.js-nao)
 const produits = [
   {
     titre: "Clé USB Kingston Exodia 16GB (USB 3.0)",
@@ -420,8 +429,9 @@ const produits = [
   }
 ];
 
-const WHATSAPP_NUMBER = "261348733752"; // 034 87 337 52
+const WHATSAPP_NUMBER = "261348733752";
 const FB_PAGE_URL = "https://www.facebook.com/profile.php?id=100093318703389";
+const CONTACT_EMAIL = "instrukaraokemg@gmail.com";
 
 let currentCat = "all";
 let searchQuery = "";
@@ -433,6 +443,12 @@ const searchEl = document.getElementById("search");
 function buildWhatsAppUrl(item) {
   const msg = `Bonjour Instru-Karaoke-Mg, liana amin'ity vokatra ity aho : ${item.titre} (${item.prix}).`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+function buildMailUrl(item) {
+  const subject = `Commande : ${item.titre}`;
+  const body = `Bonjour Instru-Karaoke-Mg,\n\nTe hanao commande / manontany momba ity vokatra ity aho :\n- Produit : ${item.titre}\n- Catégorie : ${item.categorie}\n- Prix : ${item.prix}\n\nMisaotra betsaka.`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function renderProducts() {
@@ -476,6 +492,9 @@ function renderProducts() {
             </a>
             <a class="btn-chat btn-messenger" href="${FB_PAGE_URL}" target="_blank" rel="noopener">
               📘 Messenger
+            </a>
+            <a class="btn-chat btn-mail" href="${buildMailUrl(item)}">
+              ✉️ Mail
             </a>
           </div>
         </div>
