@@ -210,15 +210,18 @@ main {
   border-color: #cbd7ff;
 }
 
+/* MINIATURE / CARD MEDIA */
 .card-media {
-  height: 145px;
-  background: linear-gradient(135deg, #172b56 0%, #315ee8 100%);
+  height: 150px;
+  background: linear-gradient(135deg, #0f1c3a 0%, #254896 55%, #315ee8 100%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   position: relative;
   color: white;
-  font-size: 44px;
+  overflow: hidden;
 }
 
 .card-media img {
@@ -227,16 +230,47 @@ main {
   object-fit: cover;
 }
 
+.media-icon {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.media-format-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
 .card-badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(16, 26, 53, 0.84);
+  background: rgba(16, 26, 53, 0.86);
   color: white;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
+  z-index: 2;
+}
+
+.format-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--gold);
+  color: #2b1e06;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 4px 9px;
+  border-radius: 999px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .extrait-mini-btn {
@@ -251,7 +285,9 @@ main {
   font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  transition: 0.2s;
 }
 
 .extrait-mini-btn:hover { background: var(--gold); }
@@ -339,7 +375,7 @@ main {
   z-index: 2000; justify-content: center; align-items: center; padding: 15px;
 }
 .modal-content {
-  background: white; width: 100%; max-width: 500px;
+  background: white; width: 100%; max-width: 520px;
   border-radius: 18px; padding: 20px; position: relative;
 }
 .modal-close {
@@ -386,7 +422,6 @@ main {
 
   .card-media {
     height: 155px;
-    font-size: 46px;
   }
 
   .card-body {
@@ -470,6 +505,7 @@ const produits = [
     titre: "Andro Noely",
     artiste: "Emifi",
     categorie: "Evangélique",
+    format: "KARAOKE MP4",
     prix: "2 000 Ar",
     image: "",
     extrait: "extraits/andro-noely-emifi.mp4"
@@ -479,6 +515,7 @@ const produits = [
     titre: "Clé USB Kingston Exodia 16GB (USB 3.0)",
     artiste: "Matériel - Misy saron-tsofina",
     categorie: "Matériel",
+    format: "USB 3.0",
     prix: "25 000 Ar",
     image: "usb16.jpg",
     extrait: ""
@@ -488,6 +525,7 @@ const produits = [
     titre: "Clé USB Kingston Exodia 32GB (USB 3.0)",
     artiste: "Matériel - Haingana USB 3.0",
     categorie: "Matériel",
+    format: "USB 3.0",
     prix: "35 000 Ar",
     image: "usb32.jpg",
     extrait: ""
@@ -506,20 +544,20 @@ const counterEl = document.getElementById("counter");
 const searchEl = document.getElementById("search");
 
 function buildWhatsAppUrl(item) {
-  const msg = `Bonjour Instru-Karaoke-Mg, liana amin'ity vokatra ity aho : ${item.titre} - ${item.artiste} (${item.prix}).`;
+  const msg = `Bonjour Instru-Karaoke-Mg, liana amin'ity vokatra ity aho : ${item.titre} - ${item.artiste} (${item.format || item.categorie} - ${item.prix}).`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
 function buildMailUrl(item) {
   const subject = `Commande : ${item.titre} - ${item.artiste}`;
-  const body = `Bonjour Instru-Karaoke-Mg,\n\nTe hanao commande / manontany momba ity vokatra ity aho :\n- Produit : ${item.titre}\n- Artiste / Détails : ${item.artiste}\n- Catégorie : ${item.categorie}\n- Prix : ${item.prix}\n\nMisaotra betsaka.`;
+  const body = `Bonjour Instru-Karaoke-Mg,\n\nTe hanao commande / manontany momba ity vokatra ity aho :\n- Produit : ${item.titre}\n- Artiste / Détails : ${item.artiste}\n- Format / Catégorie : ${item.format || item.categorie}\n- Prix : ${item.prix}\n\nMisaotra betsaka.`;
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function renderProducts() {
   const filtered = produits.filter(p => {
     const matchCat = currentCat === "all" || p.categorie === currentCat;
-    const text = `${p.titre} ${p.artiste} ${p.categorie}`.toLowerCase();
+    const text = `${p.titre} ${p.artiste} ${p.categorie} ${p.format || ""}`.toLowerCase();
     const matchSearch = text.includes(searchQuery.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -532,12 +570,20 @@ function renderProducts() {
   }
 
   listeEl.innerHTML = filtered.map(item => {
+    const isKaraokeMp4 = item.extrait && item.extrait.toLowerCase().endsWith(".mp4");
     const mediaContent = item.image
       ? `<img src="${item.image}" alt="${item.titre}">`
-      : `🎵`;
+      : `
+        <div class="media-icon">${isKaraokeMp4 ? "🎤" : "🎵"}</div>
+        <div class="media-format-label">${item.format || item.categorie}</div>
+      `;
+
+    const formatBadge = item.format
+      ? `<span class="format-badge">${item.format}</span>`
+      : "";
 
     const extraitBtn = item.extrait
-      ? `<button class="extrait-mini-btn" onclick="openExtrait('${item.id}')">▶ Extrait</button>`
+      ? `<button class="extrait-mini-btn" onclick="openExtrait('${item.id}')">▶ Extrait MP4</button>`
       : "";
 
     return `
@@ -545,6 +591,7 @@ function renderProducts() {
         <div class="card-media">
           ${mediaContent}
           <span class="card-badge">${item.categorie}</span>
+          ${formatBadge}
           ${extraitBtn}
         </div>
         <div class="card-body">
@@ -596,7 +643,7 @@ window.openExtrait = function(id) {
   const item = produits.find(p => p.id === id);
   if (!item || !item.extrait) return;
 
-  document.getElementById("extraitModalSongTitle").textContent = `${item.titre} — ${item.artiste}`;
+  document.getElementById("extraitModalSongTitle").textContent = `${item.titre} — ${item.artiste} (${item.format || "Extrait"})`;
 
   if (item.extrait.toLowerCase().endsWith(".mp4")) {
     playerContainer.innerHTML = `
